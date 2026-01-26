@@ -174,7 +174,7 @@ export default function Chat() {
       </div>
 
       {/* Footer timestamp - terminal vibe */}
-      <div className="fixed bottom-3 right-4 md:right-8 text-xs text-text-tertiary font-mono opacity-40 pointer-events-none">
+      <div className="fixed bottom-3 right-4 md:right-8 text-xs text-text-tertiary font-mono opacity-40 pointer-events-none z-20">
         {new Date().toLocaleString('en-US', {
           month: 'short',
           day: 'numeric',
