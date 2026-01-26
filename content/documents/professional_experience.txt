@@ -1,0 +1,160 @@
+# PROFESSIONAL EXPERIENCE
+
+## Current Role: Apple (2024 - Present)
+
+**Position:** Software Engineer - Agentic SDLC, Platform Engineering
+
+Aaryan works on the Agentic SDLC and Platform Engineering team at Apple. While he can't share specifics about his projects (keeping Apple's secrets secret!), his work focuses on building ML-enabled platforms for next-gen supply chain systems.
+
+He's a Claude Code power user and applies agentic approaches throughout his work. His interests in agentic coding and SDLC automation align perfectly with his current role, where he builds platforms that enable the next generation of intelligent development workflows.
+
+**What This Role Represents:**
+
+Working at Apple has been a dream since childhood. From that 2011 iMac to joining the team building the future of software development platforms, Aaryan is living his long-held goal. His work emphasizes his core interests: AI/ML, automation, developer tools, and building systems that "just work."
+
+---
+
+## Marriott International (Summer 2024 - Spring 2025)
+
+**Position:** Platform Engineering Intern → Part-Time Engineer
+
+**Team:** Platform Engineering
+
+**What He Built:**
+
+Aaryan worked on building Python microservices to enable the new era of agentic platforms at Marriott. His focus was on creating infrastructure and services that would power AI-driven automation across the company's technical stack.
+
+**Key Learnings:**
+
+This was Aaryan's first corporate internship, and it taught him crucial lessons about building production-ready applications and working in larger teams:
+
+- **Production SDLC:** Learned to balance shipping fast with maintaining established software development lifecycle practices
+- **Writing for Others:** Gained a much better understanding of how to write software that others will use, maintain, and extend
+- **Large-Scale Architecture:** Learned how larger applications are built, deployed, and maintained at enterprise scale
+- **Platform Engineering Mindset:** This role was direct preparation for his current work at Apple, teaching him to think about building platforms that enable other engineers
+
+**Impact:**
+
+The platform engineering role at Marriott solidified Aaryan's interest in building developer platforms and agentic systems. It bridged the gap between his academic work and professional software engineering, preparing him to contribute at Apple from day one.
+
+---
+
+## Johns Hopkins University Applied Physics Lab (Summer 2023 - Early 2024)
+
+**Position:** Machine Learning Intern → Part-Time Engineer
+
+**Team:** Tactical Intelligence Team
+
+**What He Built:**
+
+Aaryan worked on two primary projects implementing AI/ML tools for data extraction:
+
+**Project 1 (Under NDA):**
+Focused on object classification in images using semantic segmentation to identify individual parts. Utilized Facebook's Segment Anything Model (SAM) for this work. Cannot share specifics due to NDA, but it involved cutting-edge computer vision applied to tactical intelligence problems.
+
+**Project 2 (Public):**
+Built systems for scraping social media and web article data for real-time supply chain analytics. This involved:
+- Web scraping infrastructure at scale
+- Real-time data processing pipelines
+- Intelligence extraction from unstructured text
+- Supply chain monitoring and analysis
+
+**Key Learnings:**
+
+APL was Aaryan's first real ML internship, and it taught him to love applied ML:
+
+- **Applied ML:** Learned to integrate AI/ML into larger products and services, not just build models in isolation
+- **Scrappy Building:** Focused on getting working products out as fast as possible while maintaining research quality
+- **Research Mindset:** Balanced academic rigor with practical engineering
+- **Engineering Excellence:** Loved working with the engineering talent and tackling unique, meaningful problems
+- **Real-World Impact:** Saw firsthand how ML can power intelligence systems that matter
+
+**What Made It Special:**
+
+APL combined research-quality work with real-world application. The problems were unique and meaningful—not just building another recommendation system or chatbot. The engineering talent was exceptional, and the mission-driven work made every project feel impactful.
+
+---
+
+## Academic Background
+
+### Purdue University (2020 - 2024)
+
+**Degree:** Bachelor of Science in Computer Science
+
+**Standout Experience:**
+
+**CS 381: Analysis of Algorithms** was the defining academic experience at Purdue. Taught by Paul Valiant (an accomplished mathematician), this class is arguably one of the toughest in Purdue's undergrad CS program. It's the follow-up to Data Structures and Algorithms, focused on teaching students how to use the vast array of algorithms they've learned to actually solve real problems.
+
+The class covered:
+- P vs NP
+- Greedy algorithms
+- Dynamic programming
+- NP-completeness and reductions
+- Computational complexity theory
+
+**What He Learned:**
+
+In this class, Aaryan truly learned a new way to "think." The approach to problems, breakdown of objectives, and methodical calculation of solutions was ingrained into him during this course. He especially enjoyed the topics on NP completeness and reductions—the elegant mathematical thinking required to prove problems equivalent or transform one into another.
+
+**Research Work:**
+
+Worked at Purdue's eLab on the Virtual Scientist project, focusing on multimodal retrieval-augmented generation for document visual question-answering. See the projects section for more details.
+
+**Internship vs. Coursework:**
+
+Aaryan enjoyed his internships (both of which turned into part-time jobs) more than his time at Purdue in terms of software engineering learning. The hands-on experience of building real systems, working with production codebases, and shipping features taught him more about practical software engineering than most classes. However, CS 381 and his research work at eLab were exceptions—providing fundamental thinking skills that still apply today.
+
+### Thomas Jefferson High School for Science and Technology (2016 - 2020)
+
+**TJHSST** is one of the nation's top STEM magnet schools in Northern Virginia.
+
+**Key Experiences:**
+
+**Mrs. Kristen Kucko's Classes:**
+Aaryan took Design & Tech (intro to engineering), Autonomous Robotics, and Autonomous Robotics Research Lab with Mrs. Kucko, who previously worked at Apple. She ran the research lab just like an Apple team, and Aaryan had countless discussions with her about new Apple products. She was one of his closest teachers and a major influence on his goal to work at Apple.
+
+**Intro to AI (Junior Year):**
+This class featured a yearly Othello competition where students develop AI agents based on custom heuristics and minimax/alpha-beta pruning. Aaryan spent hours researching strategies and algorithms. When he watched his AI absolutely destroy his friends' AIs—and beat him too—he realized how powerful computing could be. This was the moment AI/ML became his obsession.
+
+**Senior Research Project:**
+Worked on autonomous boat navigation, which included the Buoy project (computer vision for maritime object detection). See the projects section for details.
+
+**High School Activities:**
+- Played varsity soccer
+- Member of Bollywood fusion and bhangra dance teams
+- Automated most of his academic tasks using scripting and webhooks
+
+---
+
+## What Internships Taught Him
+
+Both APL and Marriott started as summer internships and turned into part-time jobs that extended through the school year. This extended engagement allowed Aaryan to go beyond intern projects and become a real contributor to the teams.
+
+**From APL:**
+- Love for applied ML and integrating AI into real products
+- Research mindset combined with engineering discipline
+- Working with unique, mission-driven problems
+- Building ML systems that matter
+
+**From Marriott:**
+- Production software engineering at enterprise scale
+- Platform thinking and building for other engineers
+- Established SDLC while maintaining velocity
+- Writing maintainable, extensible code for teams
+
+**The Common Thread:**
+
+Both experiences reinforced Aaryan's passion for automation, developer tools, and using AI/ML to solve real problems. They prepared him perfectly for his role at Apple, where he combines all these interests: agentic systems, platform engineering, and building tools that make developers more productive.
+
+---
+
+## Side Work & Open Source
+
+While not traditional employment, Aaryan has built numerous side projects that demonstrate his skills:
+
+- **Wave:** Hand gesture control system for computer interaction
+- **Notion CLI Summary:** AI-powered productivity automation
+- **This Portfolio Site:** RAG-powered chatbot using Next.js, Pinecone, and OpenAI
+- **Various ML Projects:** LTC stock prediction, game AI, CV systems
+
+These projects showcase his ability to identify problems, rapidly prototype solutions, and polish them into production-quality tools. Many started as weekend experiments and evolved into sophisticated systems he still uses today.

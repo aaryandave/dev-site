@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal developer portfolio site for Aaryan Dave, built with Next.js 13 (App Router), TypeScript, and Tailwind CSS. Features a RAG-powered chatbot that answers questions about Aaryan using Pinecone vector database and OpenAI embeddings.
+Personal developer portfolio site for Aaryan Dave, built with Next.js 13 (App Router), TypeScript, and Tailwind CSS. Features a conversational AI chatbot powered by Claude that answers questions about Aaryan using content loaded from text files.
 
 ## Development Commands
 
@@ -22,93 +22,85 @@ pnpm fmt              # Format and lint with Rome (auto-fix enabled)
 
 ## Architecture
 
-### Content Management with Contentlayer
+### Chatbot Architecture
 
-The site uses Contentlayer to transform MDX files into type-safe content:
+The homepage features an AI chatbot that answers questions about Aaryan using Claude Haiku:
 
-- **Content sources**: `content/projects/*.mdx` and `content/documents/*.txt`
-- **Generated types**: Auto-generated in `.contentlayer/generated` (imported as `contentlayer/generated`)
-- **Document types**:
-  - `Project`: Portfolio projects with metadata (title, description, date, url, repository, published flag)
-  - `Page`: Static pages
-- **MDX processing**: Configured in `contentlayer.config.js` with rehype-pretty-code (github-dark theme), rehype-slug, and rehype-autolink-headings
+1. **Content loading** (`app/lib/loadContent.ts`):
+   - Reads `.txt` files from `content/` directory (bio.txt, professional.txt, academic.txt, projects.txt, personal.txt, skills.txt)
+   - Content is loaded once at module initialization for performance
+   - `buildSystemPrompt()` constructs system prompt with strict boundaries to only answer questions about Aaryan
 
-### RAG Chatbot Architecture
+2. **Chat endpoint** (`app/api/chat/route.ts`):
+   - Uses Claude Haiku (`claude-haiku-4-5-20251001`) for fast, concise responses
+   - Supports slash commands: `/projects`, `/resume`, `/contact`, `/about`, `/skills`
+   - Command responses directly return formatted content without calling Claude
+   - Regular messages get full conversation history + system prompt sent to Claude API
+   - Max 512 tokens for brevity
 
-The homepage features an AI chatbot that answers questions about Aaryan using RAG (Retrieval-Augmented Generation):
-
-1. **Data ingestion** (`scripts/upsertEmbeddings.ts`):
-   - Reads `.txt` files from `content/documents/` (personal info split into sections)
-   - Generates embeddings using OpenAI's `text-embedding-ada-002`
-   - Upserts to Pinecone index `dev-site-rag`
-   - Run with: `tsx scripts/upsertEmbeddings.ts`
-
-2. **Query flow** (`pages/api/chat.ts`):
-   - User message → OpenAI embedding
-   - Semantic search in Pinecone (top 15 matches)
-   - Retrieved context injected into GPT-4o-mini system prompt
-   - Conversational response with full chat history
-
-3. **Client component** (`app/components/chat.tsx`):
-   - Client-side chat UI with message history
-   - Calls `/api/chat` endpoint
-   - Auto-scrolls to latest messages
+3. **Client component** (`app/components/Chat/index.tsx`):
+   - Client-side chat UI with streaming effect (character-by-character)
+   - Auto-streams bio message on page load with 300ms initial delay
+   - Calls `/api/chat` endpoint for user messages
+   - Auto-scrolls to latest messages with progressive blur overlays at top/bottom for focus
 
 ### Project Structure
 
-- **App directory** (`app/`): Next.js 13 App Router pages and layouts
-  - `page.tsx`: Homepage with hero, navigation, and chat component
-  - `projects/`: Project listing and dynamic `[slug]` routes for individual projects
-  - `resume/`: Resume page
-  - `contact/`: Contact page
-  - `components/`: Reusable React components (nav, card, particles, analytics, mdx, chat)
+- **App directory** (`app/`): Next.js 13 App Router
+  - `page.tsx`: Homepage - renders Chat component only
+  - `layout.tsx`: Root layout with metadata, dark mode, JetBrains Mono font
+  - `components/Chat/`: Chat UI components (index, ChatMessage, ChatInput, BioBanner, EasterEggs, ChatContainer)
+  - `lib/loadContent.ts`: Content loading and system prompt builder
+  - `api/chat/route.ts`: Chat API endpoint
 
-- **Pages API** (`pages/api/`): API routes (Next.js 12-style for API routes)
-  - `chat.ts`: RAG chatbot endpoint
-  - `incr.ts`: Page view counter (uses Upstash Redis)
+- **Content** (`content/`):
+  - Root-level `.txt` files: Used for legacy content (bio, professional, academic, projects, personal, skills)
+  - `documents/` subdirectory: New structured content files (bio_identity.txt, interests_values.txt, professional_experience.txt, projects.txt, technical_expertise.txt)
+  - Content files are plain text with markdown-like formatting
 
-- **Utilities** (`util/`):
-  - `pineconeClient.ts`: Pinecone client singleton
-  - `mouse.ts`: Mouse tracking utility
+### Styling & Design
 
-- **Configuration**:
-  - TypeScript paths: `@/*` maps to root
-  - Contentlayer generates types at `.contentlayer/generated`
-
-### Styling
-
-- **Tailwind CSS**: Utility-first styling with custom animations
-- **Custom animations**: fade-in, fade-left, fade-right, title, oscillate (see `tailwind.config.js`)
-- **Fonts**: Inter (sans), CalSans (display heading font)
+- **Tailwind CSS**: Custom warm dark mode palette with monospace aesthetic
+- **Colors**:
+  - Background: `#1a1816` (deep warm charcoal)
+  - Surface: `#242220` (chat container)
+  - Text: `#f5f3f0` (soft off-white) with secondary/tertiary warm tones
+  - Accent: Warm beige/tan for borders and highlights
+- **Fonts**: JetBrains Mono as primary font (mono aesthetic throughout)
+- **Custom animations**:
+  - Message animations: `message-in`, `fade-in`, `slide-up`
+  - Streaming: `typewriter`, `cursor-blink`
+  - Easter eggs: `rainbow-sweep`, `shimmer`, `steam-train`
 - **Debug**: `tailwindcss-debug-screens` shows breakpoint indicator in dev mode
 
-### External Services
+### Environment Variables
 
 Required environment variables (add to `.env` or `.env.local`):
 
 ```bash
-OPENAI_API_KEY=        # For embeddings and chat completion
-PINECONE_API_KEY=      # For vector database
-UPSTASH_REDIS_REST_URL=     # For page view tracking
-UPSTASH_REDIS_REST_TOKEN=   # For page view tracking
+ANTHROPIC_API_KEY=        # For Claude API access
 ```
 
-### Page View Tracking
+### Configuration
 
-Projects use Upstash Redis to track and display view counts:
-- Views stored with key pattern: `pageviews:projects:{slug}`
-- Incremented via `pages/api/incr.ts`
-- Displayed with `<Eye>` icon on project cards
-- Page revalidation: 60 seconds
-
-### MDX Rendering
-
-MDX components are configured via `mdx-components.tsx` with custom styling for headings, links, code blocks, etc. Projects can use MDX features like syntax highlighting, autolinked headings, and GitHub Flavored Markdown.
+- **TypeScript paths**:
+  - `@/*` maps to project root
+  - `contentlayer/generated` maps to `.contentlayer/generated` (legacy, may not be active)
+- **Next.js**: Uses App Router with default config, supports standard page extensions (js, jsx, ts, tsx)
 
 ## Key Development Patterns
 
 - **Server Components by default**: Most components are React Server Components unless marked with `"use client"`
-- **Client components**: Used for interactivity (chat, animations, particles)
-- **Content queries**: Import `allProjects` from `contentlayer/generated` to access all project data
-- **Dynamic routes**: Project detail pages use `[slug]` directory with `page.tsx`
-- **Redis integration**: Use `Redis.fromEnv()` from `@upstash/redis` (requires env vars)
+- **Client components**: Used for chat interactivity (Chat, ChatInput, ChatMessage)
+- **Content system**: Text files loaded at module initialization for performance, no runtime file reads during requests
+- **Streaming effect**: Client-side character-by-character animation (15ms per character) creates typewriter effect
+- **Progressive disclosure**: Blur overlays at top/bottom create focus on central conversation area
+- **Slash commands**: Hardcoded command handling for instant responses without API calls
+
+## Design Philosophy
+
+- **Chat-first interface**: Entire homepage is a conversational chat interface
+- **Monospace aesthetic**: JetBrains Mono throughout for terminal/code vibe
+- **Warm dark mode**: Warm charcoals and beiges instead of cold grays
+- **Minimal UI**: No navigation chrome, all content accessed through conversation
+- **Performance**: Content pre-loaded, streaming effects are client-side animations only

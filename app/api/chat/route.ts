@@ -29,28 +29,30 @@ ${content["projects.txt"] || "Projects content not yet available. Check back soo
     case "/resume":
       return `Professional Experience:
 
-${content["professional.txt"] || "Professional experience content not yet available. Check back soon!"}`;
+${content["professional_experience.txt"] || "Professional experience content not yet available. Check back soon!"}`;
 
     case "/contact":
       return `You can reach me at:
 
-Email: [Your email]
-LinkedIn: [Your LinkedIn]
-GitHub: [Your GitHub]
+Email (Personal): aaryan.r.dave@gmail.com
+Email (Work): aaryan_dave@apple.com
+LinkedIn: https://www.linkedin.com/in/aaryandave/
+GitHub: https://github.com/aaryandave
+Twitter/X: @aaryan_dv
 
 Feel free to connect!`;
 
     case "/about":
       return `About Me:
 
-${content["personal.txt"] || "Personal content not yet available. Check back soon!"}
+${content["bio_identity.txt"] || "Bio content not yet available. Check back soon!"}
 
-${content["bio.txt"] || ""}`;
+${content["interests_values.txt"] || ""}`;
 
     case "/skills":
       return `Technical Skills:
 
-${content["skills.txt"] || "Skills content not yet available. Check back soon!"}`;
+${content["technical_expertise.txt"] || "Skills content not yet available. Check back soon!"}`;
 
     default:
       return `I don't recognize that command. Try:

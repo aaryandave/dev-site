@@ -1,0 +1,276 @@
+# FEATURED PROJECTS
+
+## Wave - Hand Gesture Control System
+
+**Repository:** Private (Hackathon Project)
+**Timeline:** August 2022 - May 2023, revived February 2024 - Present
+**Technologies:** Python, MediaPipe, Computer Vision, Machine Learning, LLMs, Real-time Systems
+
+### Problem & Impact
+
+Human-computer interaction has been stuck with keyboards and mice for decades. Voice assistants help, but they're not always practical (noisy environments, privacy concerns). What if you could control your computer naturally through hand gestures—just wave your hand to execute commands?
+
+Wave pioneered an innovative approach for intuitive human-computer interaction through seamless integration of voice commands and hand gestures. The goal was ambitious: enable users to control their entire device UI using only a webcam and hand movements, with sub-second latency and the ability to scale to infinite custom gestures.
+
+This wasn't just about gimmicky gesture controls—it was about creating a system that could autonomously formulate and execute multi-step tasks in real-time, making computers more accessible and natural to use.
+
+### Technical Approach
+
+Wave combines multiple cutting-edge technologies into a cohesive system:
+
+**Hand Detection & Tracking:**
+Adapted a hand-detection model originally designed for event cameras to operate effectively across diverse consumer-grade webcams, broadening accessibility and applicability. Used MediaPipe for real-time hand landmark detection with sub-second latency.
+
+**Gesture Recognition:**
+Built a dynamic ML model training system where users can define custom gestures. Each gesture is trained on user-provided samples, allowing infinite scalability. The system uses neural networks to classify hand poses and movements with a threshold cutoff of 0.95 for high accuracy.
+
+**Motion Matching:**
+Engineered sophisticated motion detection algorithms that track hand movements across frames, detecting swipes, zooms, and complex multi-step gestures. The system maintains temporal consistency and can distinguish between similar gestures through fine-grained matching.
+
+**Action Execution:**
+Created an action manager that interprets gestures and autonomously formulates multi-step tasks. For example, a specific gesture sequence could open an application, navigate to a file, and execute a command—all without touching the keyboard.
+
+**Multimodal Integration:**
+Combined gesture recognition with voice commands and audio processing, creating a truly multimodal interface. The system includes transcription services and text-to-speech for voice feedback.
+
+### Your Role & Learnings
+
+Aaryan joined the project after the initial BoilerMake XI hackathon, where the MVP was built. He thought the idea was cool and focused on polishing the product beyond the prototype stage. His contributions focused on making Wave production-ready:
+
+- Improved the ML model's accuracy and latency
+- Built the gesture training pipeline for user customization
+- Developed the motion matching algorithms for complex gestures
+- Integrated multimodal capabilities (voice + gesture)
+- Worked toward the end goal of full device UI control
+
+**Key Learnings:**
+- Real-time ML systems require careful optimization of both model performance and system latency
+- User-customizable ML is powerful—letting users define their own gestures makes the system infinitely flexible
+- Multimodal interfaces are hard—synchronizing gesture and voice input requires sophisticated state management
+- Polishing an MVP into a production product requires rethinking architecture from the ground up
+
+**Why It Matters:**
+Wave represents Aaryan's vision of intuitive, accessible computing. It combines his interests in applied ML, human-computer interaction, and automation into a system that genuinely changes how people interact with computers.
+
+---
+
+## Virtual Scientist - Multimodal RAG for Scientific Papers
+
+**Repository:** https://github.com/aaryandave/ELab-MM-RAG
+**Timeline:** May 2024 - Present
+**Affiliation:** eLab @ Purdue University
+**Technologies:** Python, Multimodal Embeddings, RAG, Computer Vision, NLP, Research ML
+
+### Problem & Impact
+
+Scientific papers are notoriously dense and hard to parse, especially for researchers trying to quickly understand findings across hundreds of papers. Traditional document QA systems only understand text, missing crucial information embedded in figures, charts, equations, and diagrams—which often contain the most important experimental results.
+
+The Virtual Scientist project tackles multimodal retrieval-augmented generation (RAG) for document visual question-answering on scientific papers. The goal: enable researchers to ask questions in natural language and get accurate answers that synthesize information from both text and visual elements of papers.
+
+This research has significant potential to accelerate scientific discovery by making literature review and knowledge extraction far more efficient. Imagine asking "What were the key experimental results comparing method A vs method B across all papers in this field?" and getting a synthesized answer pulling from text, graphs, and tables across dozens of papers.
+
+### Technical Approach
+
+The Virtual Scientist explores integrating multiple data modalities to enhance generative model performance:
+
+**Multimodal Embedding Integration:**
+Built systems that combine data from various modalities (text, images, equations, tables) for improved context. The challenge is creating unified representations that capture semantic meaning across different data types.
+
+**Retrieval-Augmented Generation:**
+Enhanced generative models with retrieved information from scientific papers. The system first retrieves relevant sections and figures based on a query, then uses those as context for generating comprehensive answers.
+
+**Visual Question Answering:**
+Developed capabilities for understanding and answering questions about visual elements in papers—charts showing experimental results, architectural diagrams, mathematical formulations, etc.
+
+**Document Understanding:**
+Built pipelines for parsing and understanding the structure of scientific papers: sections, references, figure captions, equations. This structural understanding improves retrieval quality.
+
+### Your Role & Learnings
+
+Aaryan worked on this project at Purdue's eLab (Elmore Family School of Electrical and Computer Engineering Lab). This was his primary research project exploring cutting-edge AI techniques.
+
+**Key Learnings:**
+- Multimodal AI is genuinely hard—text and vision models have different characteristics that are challenging to unify
+- RAG systems are only as good as their retrieval—garbage in, garbage out applies doubly here
+- Scientific documents have unique structure that can be exploited for better understanding
+- Research requires patience and rigor—not everything works on the first try
+
+**Why It Matters:**
+This project represents Aaryan's interest in applied AI research. It combines NLP, computer vision, and information retrieval to solve a real problem researchers face daily. While still in research phase, the techniques explored here are foundational to the next generation of AI-powered knowledge work.
+
+---
+
+## Notion CLI Summary - AI Productivity Automation
+
+**Repository:** https://github.com/aaryandave/notion-cli-summary
+**Timeline:** July 2024 - Present
+**Technologies:** Python, Notion API, LLMs, CLI Tools, Automation
+
+### Problem & Impact
+
+Managing tasks, deadlines, and goals can quickly become overwhelming. Traditional productivity tools feel rigid and manual, often adding more friction than they remove. Notion is powerful but still requires manual updating, organizing, and synthesizing.
+
+Aaryan wanted something smarter—something that could adapt, learn, and reduce the cognitive load of staying organized. He built a CLI tool that integrates with Notion, automating task management and enhancing productivity using AI-powered features.
+
+This tool transforms Notion into an AI-enhanced productivity powerhouse. It's built for anyone tired of traditional task managers and ready to level up their workflow with automation and intelligent organization.
+
+### Technical Approach
+
+The Notion CLI Summary integrates multiple AI capabilities:
+
+**Smart Task Summarization:**
+Automatically generates concise summaries of your day using large language models (LLMs). Instead of manually reviewing everything you did, the system reads your Notion tasks and creates intelligent digests of your work.
+
+**Context-Aware Search:**
+Search notes and tasks in natural language for faster retrieval. Instead of remembering exact keywords or navigating folder hierarchies, just ask questions like "what did I work on last week related to machine learning?" and get relevant results.
+
+**Workflow Automation:**
+Automates recurring tasks and updates, reducing repetitive manual work. The system can automatically categorize tasks, update statuses based on patterns, and maintain organization without constant manual intervention.
+
+**CLI-First Design:**
+Built as a command-line tool for speed and flexibility. Integrates into existing terminal workflows and can be scripted for advanced automation.
+
+### Your Role & Learnings
+
+Aaryan built this entirely solo as a passion project. It started when he got tired of manually managing his Notion workspace and wanted to leverage AI to automate the boring parts.
+
+**Key Learnings:**
+- LLMs are remarkably good at understanding context and intent for productivity tasks
+- CLI tools can be just as delightful as GUIs when designed thoughtfully
+- Automation should reduce friction, not add complexity—the best automations are invisible
+- Personal tools are the best testing ground for new ideas
+
+**Why It Matters:**
+This project perfectly embodies Aaryan's passion for automation and hatred of inefficiency. It's a practical application of AI that genuinely improves daily life. Every boring, repetitive task automated is time freed for more meaningful work. The fact that he still uses this tool daily is the best validation of its value.
+
+---
+
+## Dev Site - This RAG-Powered Portfolio
+
+**Repository:** https://github.com/aaryandave/dev-site
+**Timeline:** December 2024 - Present
+**URL:** https://aaryandave.dev
+**Technologies:** Next.js 13, TypeScript, Tailwind CSS, OpenAI Embeddings, Pinecone, RAG, React Server Components
+
+### Problem & Impact
+
+Traditional portfolio sites are static and boring. They're either resume dumps or flashy showcases that don't actually tell you much about the person. Recruiters have to click through multiple pages, and you never really get a sense of who the person is beyond their project titles.
+
+Aaryan wanted something different—a portfolio that's actually engaging and informative. By making a RAG-powered chatbot the centerpiece, visitors can have a conversation to discover projects, experience, and personality. It's like having a digital version of Aaryan that can answer questions 24/7.
+
+This creates a more interactive and memorable experience than traditional portfolio sites. Instead of reading static content, visitors engage in conversation, ask what they care about, and get personalized responses.
+
+### Technical Approach
+
+The site uses a sophisticated RAG (Retrieval-Augmented Generation) architecture:
+
+**Content Management:**
+Uses Contentlayer to transform MDX files into type-safe content. Project descriptions, documents, and pages are managed as code, versioned, and automatically processed.
+
+**Vector Database:**
+Content is split into sections, embedded using OpenAI's `text-embedding-ada-002`, and stored in a Pinecone vector database. This enables semantic search—finding relevant content based on meaning, not just keywords.
+
+**RAG Query Flow:**
+When a user asks a question:
+1. The message is embedded using the same OpenAI model
+2. Semantic search finds the top 15 most relevant content chunks in Pinecone
+3. Retrieved context is injected into a GPT-4o-mini system prompt
+4. The LLM generates a conversational response with full chat history
+
+**Chat Interface:**
+Built a client-side React chat component that maintains conversation history, auto-scrolls to new messages, and provides a smooth conversational experience. The interface is intentionally minimal and clean—very Apple-like.
+
+**Performance:**
+Uses Next.js 13 App Router with React Server Components for optimal performance. The site is fast, responsive, and feels native.
+
+### Your Role & Learnings
+
+Aaryan built this entire site solo as a complete redesign of his previous portfolio. The project encompasses:
+- Full-stack development (Next.js, TypeScript, React)
+- RAG architecture and vector database integration
+- Content strategy and writing (creating comprehensive documents about himself)
+- UI/UX design with Tailwind CSS
+- Deployment and infrastructure
+
+**Key Learnings:**
+- RAG systems require careful content curation—garbage in, garbage out
+- Embeddings capture semantic meaning surprisingly well
+- Context engineering is crucial—the quality of responses depends heavily on system prompts and retrieved context
+- Building something meta (a portfolio about yourself) is surprisingly challenging—you have to think about how to describe yourself objectively
+
+**Why It Matters:**
+This project is the ultimate synthesis of Aaryan's interests: full-stack development, AI/ML, elegant design, and building delightful user experiences. It's also a statement—this is not your typical portfolio. It represents his belief that portfolios should be engaging, interactive, and genuinely useful rather than static resume dumps.
+
+The site showcases technical skills (RAG, Next.js, vector databases) while also being a functional product that provides value to visitors. It's both the portfolio and the project itself.
+
+---
+
+## Buoy - Autonomous Maritime Object Detection
+
+**Repository:** https://github.com/aaryandave/MLQ3Project
+**Timeline:** January 2022
+**Affiliation:** Thomas Jefferson High School for Science and Technology (TJHSST)
+**Technologies:** Python, TensorFlow, Computer Vision, CNNs, Semantic Segmentation
+**Paper/Demo:** https://drive.google.com/file/d/1TlQ6BP2O6IGO3VSz9UUeNvFMRtbtrE_o/view
+
+### Problem & Impact
+
+Navigating the complexities of autonomous maritime systems requires precise and reliable object detection capabilities. For autonomous watercraft operations, detecting buoys is crucial for safety and navigation—but it's challenging due to varying light conditions, weather, water surface states, and camera angles.
+
+In the Machine Learning 2 class at TJHSST, Aaryan and his team developed an advanced buoy detection algorithm designed to enhance the safety and efficiency of autonomous watercraft operations. This was part of a larger senior research project on autonomous boat navigation.
+
+The successful implementation of this buoy detection algorithm holds significant potential for various applications:
+- **Autonomous Navigation:** Enhancing unmanned surface vehicles (USVs) by providing real-time buoy detection to avoid collisions and adhere to maritime navigation rules
+- **Maritime Safety:** Monitoring and maintaining safe waterways by detecting navigational aids and hazards
+- **Environmental Monitoring:** Facilitating marine research by accurately identifying and tracking buoys used in scientific studies
+
+### Technical Approach
+
+The project focused on creating a robust machine learning model capable of accurately identifying buoys in various aquatic environments:
+
+**Dataset Compilation:**
+Curated a comprehensive dataset comprising images of buoys captured in different scenarios to ensure the model's adaptability and resilience. This included various lighting conditions (dawn, day, dusk), weather (clear, cloudy, rain), and water states (calm, choppy).
+
+**Model Architecture:**
+Utilized convolutional neural networks (CNNs) and semantic segmentation techniques to process visual data and detect buoys with high precision. The model had to distinguish buoys from other objects in complex maritime environments.
+
+**Novel CV Approach:**
+The project explored a novel computer vision approach to salient object detection specifically tailored for maritime environments. This involved custom architectures and training procedures optimized for the unique challenges of water-based detection.
+
+**Performance Optimization:**
+Through iterative training and hyperparameter tuning, achieved a balance between detection accuracy and computational efficiency, making the algorithm suitable for real-time applications on resource-constrained systems (like those on autonomous boats).
+
+### Your Role & Learnings
+
+Aaryan worked on this project as part of his Machine Learning 2 class at TJHSST. This was integrated into a larger senior research project on autonomous boat navigation in Mrs. Kristen Kucko's Autonomous Robotics Research Lab.
+
+**Key Learnings:**
+- Real-world computer vision is messy—lab conditions don't prepare you for varying light, motion blur, and occlusions
+- Dataset quality matters more than model complexity for specialized applications
+- Maritime environments present unique challenges that generic object detection models struggle with
+- Balancing accuracy with computational efficiency is crucial for real-time systems
+
+**Why It Matters:**
+This was one of Aaryan's first serious applied ML projects, showing his ability to take academic concepts and apply them to real-world problems. It represents the intersection of his interests in robotics, computer vision, and building systems that operate in challenging environments.
+
+The project also connected to his broader theme of automation—autonomous boats need robust perception to navigate safely without human intervention. This early work in computer vision laid the foundation for later projects like Wave's hand detection and his research on multimodal AI.
+
+---
+
+## Additional Notable Projects
+
+While not featured in detail, Aaryan has worked on numerous other projects worth mentioning:
+
+**LTC Stocks - Liquid Neural Network Stock Prediction**
+Experimented with Liquid Time-Constant (LTC) Neural Networks for predicting stock market trends. This was an exploration of novel neural network architectures for time-series forecasting.
+
+**SSBU Elo Dashboard**
+Built an Elo rating system and dashboard for tracking Super Smash Bros Ultimate matches among friends. Shows his love for gaming and interest in rating systems.
+
+**Game of Life, TicTacToe**
+Classic implementations showing foundational programming skills.
+
+**Learning Rust**
+Ongoing project to master Rust. Aaryan is passionate about the language and actively building projects to learn its ecosystem.
+
+Each project, whether featured or not, represents Aaryan's philosophy: identify a problem (often his own), prototype rapidly, and polish into something genuinely useful or interesting.

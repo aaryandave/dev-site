@@ -2,15 +2,14 @@ import { readFileSync } from "fs";
 import { join } from "path";
 
 export function loadAllContent() {
-  const contentDir = join(process.cwd(), "content");
+  const contentDir = join(process.cwd(), "content", "documents");
 
   const files = [
-    "bio.txt",
-    "professional.txt",
-    "academic.txt",
+    "bio_identity.txt",
+    "interests_values.txt",
+    "professional_experience.txt",
     "projects.txt",
-    "personal.txt",
-    "skills.txt",
+    "technical_expertise.txt",
   ];
 
   const content: Record<string, string> = {};
@@ -47,23 +46,20 @@ FORMATTING RULES:
 - Be conversational and direct, not exhaustive
 - Answer the question asked, don't over-explain
 
---- BIO ---
-${content["bio.txt"]}
+--- BIO & IDENTITY ---
+${content["bio_identity.txt"]}
+
+--- INTERESTS, VALUES & PERSONAL LIFE ---
+${content["interests_values.txt"]}
 
 --- PROFESSIONAL EXPERIENCE ---
-${content["professional.txt"]}
-
---- ACADEMIC BACKGROUND ---
-${content["academic.txt"]}
+${content["professional_experience.txt"]}
 
 --- PROJECTS ---
 ${content["projects.txt"]}
 
---- PERSONAL INTERESTS & VALUES ---
-${content["personal.txt"]}
-
---- TECHNICAL SKILLS ---
-${content["skills.txt"]}
+--- TECHNICAL EXPERTISE ---
+${content["technical_expertise.txt"]}
 
 --- COMMANDS ---
 /projects, /resume, /contact, /about, /skills - respond with brief, clean formatting.
