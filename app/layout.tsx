@@ -1,6 +1,5 @@
 import "../global.css";
 import type { Metadata } from "next";
-import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaryandave.dev"),
@@ -38,6 +37,10 @@ export const metadata: Metadata = {
   icons: {
     shortcut: "/favicon.png",
   },
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+  },
 };
 
 export default function RootLayout({
@@ -46,11 +49,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="antialiased">
+    <html lang="en" className="antialiased dark" style={{ colorScheme: 'dark' }}>
       <head>
-        <Analytics />
+        <meta name="theme-color" content="#1a1816" />
       </head>
-      <body className="bg-background min-h-screen font-sans text-text-primary">
+      <body className="bg-background min-h-screen font-mono text-text-primary overflow-x-hidden">
         {children}
       </body>
     </html>

@@ -24,9 +24,10 @@ module.exports = {
 					primary: '#f5f3f0',   // Soft off-white
 					secondary: '#d4cfc7', // Warm beige
 					tertiary: '#8b7d6b',  // Subtle warm tan
+					user: '#a8a099',      // Darker for user messages
 				},
 				accent: {
-					blue: '#007AFF',      // Apple Blue
+					neutral: '#d4cfc7',   // Neutral warm accent
 					border: '#8b7d6b20',  // Warm tan with opacity
 				},
 				// Easter egg colors
@@ -35,8 +36,8 @@ module.exports = {
 				},
 			},
 			fontFamily: {
-				sans: ['SF Pro Text', 'system-ui', '-apple-system', ...defaultTheme.fontFamily.sans],
-				display: ['SF Pro Display', 'system-ui', '-apple-system', ...defaultTheme.fontFamily.sans],
+				sans: ['JetBrains Mono', 'Menlo', 'Monaco', ...defaultTheme.fontFamily.mono],
+				display: ['JetBrains Mono', 'Menlo', 'Monaco', ...defaultTheme.fontFamily.mono],
 				mono: ['JetBrains Mono', 'Menlo', 'Monaco', ...defaultTheme.fontFamily.mono],
 			},
 			fontSize: {
@@ -52,10 +53,11 @@ module.exports = {
 				'slide-up': 'slide-up 0.12s ease-out forwards',
 				// Typewriter effect
 				'typewriter': 'typewriter 0.05s steps(1) forwards',
+				// Cursor
+				'cursor-blink': 'cursor-blink 1s ease-in-out infinite',
 				// Easter eggs
 				'rainbow-sweep': 'rainbow-sweep 1s ease-in-out forwards',
 				'shimmer': 'shimmer 1.2s ease-in-out forwards',
-				'cursor-blink': 'cursor-blink 1.5s infinite',
 				'steam-train': 'steam-train 2s ease-out forwards',
 			},
 			keyframes: {
@@ -133,6 +135,8 @@ module.exports = {
 			spacing: {
 				// 8px grid system
 				'grid': '8px',
+				// iOS safe area
+				'safe': 'env(safe-area-inset-bottom)',
 			},
 		},
 	},
