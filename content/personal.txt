@@ -1,0 +1,90 @@
+# PERSONAL.txt - The Human Side
+
+## Instructions
+Show who you are beyond the resume. What makes you "you"?
+Target: 400-600 words
+
+**What to include:**
+
+### 1. Core Values & What Drives You
+- What motivates you to build things?
+- What problems do you care about solving?
+- What principles guide your work?
+- What gets you excited about technology?
+- 100-150 words
+
+### 2. Working Style & Collaboration
+- How do you approach problem-solving?
+- What's your ideal working environment?
+- How do you collaborate with others?
+- What role do you typically play on teams?
+- What tools do you love using? (Mention Claude Code!)
+- 100-150 words
+
+### 3. Interests Outside Code
+- Hobbies and activities
+- What you do to recharge
+- Other passions or curiosities
+- Creative outlets
+- 100-150 words
+
+### 4. Personal Anecdotes & Stories
+- Stories that reveal your personality
+- Moments that shaped your perspective
+- Quirks or fun facts about you
+- What friends would say about you
+- 100-150 words
+
+**Voice guidelines:**
+- Be genuine and authentic
+- Show personality without being unprofessional
+- Use specific examples and anecdotes
+- Connect personal interests to your broader worldview
+- Be vulnerable but not oversharing
+
+**Structure example:**
+```
+I'm driven by the belief that technology should empower people, not overwhelm them. That's why I'm drawn to building developer tools and AI systems that feel intuitive and human-centered.
+
+When I'm working on a problem, I tend to [your approach]. I thrive in environments where [your ideal conditions]. I'm a big believer in [your philosophy], and I love collaborating with people who [what you value in teammates]. Tools like Claude Code have completely changed how I work - [why you love it].
+
+Outside of engineering, I [hobbies/interests]. I find that [how these activities influence your work or thinking]. When I need to recharge, I [what you do].
+
+One thing that's shaped me is [personal story or moment]. It taught me [lesson learned], which I carry into [how it affects your work today].
+```
+
+**Easter egg opportunities:**
+- Mention "Claude" or "Claude Code" naturally
+- Reference "code" or "coding" (triggers sage green)
+- If you like hiking, mention it (could trigger mountain animation)
+- Any other personal keywords we should add?
+
+**What to avoid:**
+❌ Generic statements ("I'm passionate about technology...")
+❌ Resume-speak in this section
+❌ Trying too hard to be quirky or funny
+❌ Political or controversial topics
+❌ Oversharing personal details
+
+**What to include:**
+✅ Specific stories and examples
+✅ What makes you different from other engineers
+✅ Your personality and sense of humor (if natural)
+✅ Real hobbies and interests, not what you think sounds good
+✅ How your personal values show up in your work
+
+**Topics to consider:**
+- Design philosophy and aesthetics (you care about beautiful interfaces!)
+- Learning approach and intellectual curiosity
+- Side projects just for fun
+- Books, podcasts, or content you consume
+- Communities you're part of
+- What you're currently learning or exploring
+- Your vision for where technology is heading
+- How you think about work-life integration
+
+---
+
+## YOUR PERSONAL STORY (Write below):
+
+[Your content here - aim for 400-600 words]

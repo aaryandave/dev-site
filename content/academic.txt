@@ -1,0 +1,73 @@
+# ACADEMIC.txt - Purdue Story
+
+## Instructions
+Tell your Purdue story - how your academic journey shaped you as an engineer.
+Target: 400-600 words
+
+**What to include:**
+
+### 1. Degree Basics
+- Major: Computer Science
+- Graduation year
+- Any honors, distinctions, or notable achievements
+- GPA if you want to share it (optional)
+- 50-100 words
+
+### 2. Key Coursework
+- Classes that really shaped your thinking
+- Projects or assignments that challenged you
+- Professors or mentors who influenced you
+- How these prepared you for industry work
+- 150-200 words
+
+### 3. Research/Academic Projects
+- Any undergraduate research
+- Capstone or major projects
+- Competitions or hackathons
+- Academic clubs or organizations (mention them!)
+- 150-200 words
+
+### 4. How Purdue Shaped You
+- Technical foundation you built
+- Problem-solving approaches you learned
+- Connections between coursework and current work
+- Why you chose CS at Purdue
+- 100-150 words
+
+**Voice guidelines:**
+- Reflective but not nostalgic
+- Show intellectual curiosity and growth
+- Connect academic learning to real-world application
+- Mention specific examples, not just course names
+
+**Structure example:**
+```
+I graduated from Purdue University with a degree in Computer Science in [year]. During my time there, I focused on [areas of study] and graduated with [honors/distinction if applicable].
+
+The coursework that most shaped my thinking was [course], where I [learned/built/discovered]. This class taught me [key concept] that I still apply today when [real-world application].
+
+I was involved in [research/projects/clubs], where I [achievement]. This experience of [working on X] directly prepared me for [current work at Apple/industry experience].
+
+Purdue gave me a strong foundation in [technical areas], but more importantly, it taught me how to [problem-solving approach]. The combination of rigorous coursework and hands-on projects shaped my approach to [engineering/ML/platforms].
+```
+
+**Easter egg opportunity:**
+Remember, "Purdue" will trigger the black/gold + steam train animation, so feel free to mention it naturally!
+
+**What to avoid:**
+❌ Just listing courses without context
+❌ Generic "I learned a lot" statements
+❌ Making it sound like a resume education section
+❌ Being overly formal or academic
+
+**What to include:**
+✅ Specific projects and what you learned
+✅ "Aha!" moments in your education
+✅ How coursework connects to your current interests
+✅ What made Purdue the right choice for you
+
+---
+
+## YOUR ACADEMIC BACKGROUND (Write below):
+
+[Your content here - aim for 400-600 words]
