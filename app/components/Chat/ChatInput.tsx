@@ -125,7 +125,7 @@ export default function ChatInput({ value, onChange, onSend, disabled, onCollaps
     : '';
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 px-4 md:px-8 lg:px-16 pb-12 md:pb-16 pb-safe z-20">
+    <div className="fixed bottom-6 md:bottom-8 left-0 right-0 px-4 md:px-8 lg:px-16 pb-6 md:pb-8 pb-safe z-20">
       <div className={`mx-auto transition-all duration-300 ${
         isExpanded ? 'max-w-3xl' : 'max-w-[200px]'
       }`}>

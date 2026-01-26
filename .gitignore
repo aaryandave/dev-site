@@ -37,4 +37,9 @@ next-env.d.ts
 
 .contentlayer
 
+# AI/agent tools
+.agents/
+.claude/
+.codex/
+
 .env*
