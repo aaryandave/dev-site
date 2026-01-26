@@ -1,22 +1,19 @@
 import "../global.css";
-import { Inter } from "@next/font/google";
-import LocalFont from "@next/font/local";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaryandave.dev"),
   title: {
-    default: "aaryandave.dev",
-    template: "%s | aaryandave.dev",
+    default: "Aaryan Dave",
+    template: "%s | Aaryan Dave",
   },
-  description: "Dev site for Aaryan Dave",
+  description: "Software Engineer at Apple · Agentic SDLC, Platform Eng",
   openGraph: {
-    title: "aaryandave.dev",
-    description:
-      "Dev site for Aaryan Dave",
+    title: "Aaryan Dave",
+    description: "Software Engineer at Apple · Agentic SDLC, Platform Eng",
     url: "https://aaryandave.dev",
-    siteName: "aaryandave.dev",
+    siteName: "Aaryan Dave",
     images: [
       {
         url: "https://aaryandave.dev/og.png",
@@ -42,15 +39,6 @@ export const metadata: Metadata = {
     shortcut: "/favicon.png",
   },
 };
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const calSans = LocalFont({
-  src: "../public/fonts/CalSans-SemiBold.ttf",
-  variable: "--font-calsans",
-});
 
 export default function RootLayout({
   children,
@@ -58,14 +46,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={[inter.variable, calSans.variable].join(" ")}>
+    <html lang="en" className="antialiased">
       <head>
         <Analytics />
       </head>
-      <body
-        className={`bg-black ${process.env.NODE_ENV === "development" ? "debug-screens" : undefined
-          }`}
-      >
+      <body className="bg-background min-h-screen font-sans text-text-primary">
         {children}
       </body>
     </html>
