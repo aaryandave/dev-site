@@ -22,14 +22,10 @@ function parseCommand(message: string): string | null {
 function handleCommand(command: string): string {
   switch (command) {
     case "/projects":
-      return `Here are my featured projects:
-
-${content["projects.txt"] || "Projects content not yet available. Check back soon!"}`;
+      return content["projects_summary.txt"] || "Projects content not yet available. Check back soon!";
 
     case "/resume":
-      return `Professional Experience:
-
-${content["professional_experience.txt"] || "Professional experience content not yet available. Check back soon!"}`;
+      return content["professional_experience_summary.txt"] || "Professional experience content not yet available. Check back soon!";
 
     case "/contact":
       return `You can reach me at:
@@ -43,16 +39,10 @@ Twitter/X: @aaryan_dv
 Feel free to connect!`;
 
     case "/about":
-      return `About Me:
-
-${content["bio_identity.txt"] || "Bio content not yet available. Check back soon!"}
-
-${content["interests_values.txt"] || ""}`;
+      return content["bio_identity_summary.txt"] || "Bio content not yet available. Check back soon!";
 
     case "/skills":
-      return `Technical Skills:
-
-${content["technical_expertise.txt"] || "Skills content not yet available. Check back soon!"}`;
+      return content["technical_expertise_summary.txt"] || "Skills content not yet available. Check back soon!";
 
     default:
       return `I don't recognize that command. Try:

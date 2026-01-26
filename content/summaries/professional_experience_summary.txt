@@ -1,0 +1,9 @@
+Professional Experience:
+
+Currently at Apple as a Software Engineer on the Agentic SDLC and Platform Engineering team, building ML-enabled platforms for next-gen supply chain systems. A childhood dream realized, working on the intersection of AI, automation, and developer tools that "just work."
+
+Previous roles include Platform Engineering at Marriott International (building Python microservices for agentic platforms) and Machine Learning Engineer at Johns Hopkins APL (computer vision and real-time supply chain analytics for tactical intelligence). Both internships turned into extended part-time roles, bridging academic learning with production engineering.
+
+The common thread across these roles: building systems that enable other engineers, applying AI to solve real problems, and moving fast while maintaining quality. From research-quality ML at APL to enterprise-scale platforms at Marriott to next-gen development workflows at Apple.
+
+Ask about any role for more details!

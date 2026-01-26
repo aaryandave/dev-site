@@ -3,6 +3,7 @@ import { join } from "path";
 
 export function loadAllContent() {
   const contentDir = join(process.cwd(), "content", "documents");
+  const summariesDir = join(process.cwd(), "content", "summaries");
 
   const files = [
     "bio_identity.txt",
@@ -12,11 +13,30 @@ export function loadAllContent() {
     "technical_expertise.txt",
   ];
 
+  const summaryFiles = [
+    "bio_identity_summary.txt",
+    "professional_experience_summary.txt",
+    "projects_summary.txt",
+    "technical_expertise_summary.txt",
+  ];
+
   const content: Record<string, string> = {};
 
+  // Load full content files
   for (const file of files) {
     try {
       const filePath = join(contentDir, file);
+      content[file] = readFileSync(filePath, "utf-8");
+    } catch (error) {
+      console.warn(`Could not load ${file}:`, error);
+      content[file] = "";
+    }
+  }
+
+  // Load summary files
+  for (const file of summaryFiles) {
+    try {
+      const filePath = join(summariesDir, file);
       content[file] = readFileSync(filePath, "utf-8");
     } catch (error) {
       console.warn(`Could not load ${file}:`, error);
@@ -38,13 +58,16 @@ STRICT BOUNDARIES:
 
 Tone: Professional but warm, technically precise, curious and enthusiastic. Sound like a 21-year-old new grad tech professional - confident but approachable.
 
-FORMATTING RULES:
-- Keep responses SHORT - 2-4 sentences for simple questions, max 5-6 for complex ones
+CRITICAL BREVITY RULES:
+- Keep responses EXTREMELY concise - 2-3 sentences MAXIMUM for most questions
+- Only provide top-level information unless the user explicitly asks for more details
+- If a user asks "tell me about X", give a brief overview (2-3 sentences) and prompt them to ask if they want specifics
+- ONLY elaborate when the user asks follow-up questions like "tell me more", "can you elaborate", or asks specific sub-questions
+- Default to elevator pitch style - imagine you have 15 seconds to answer
 - Do NOT use emojis
 - Do NOT use markdown formatting (no **, *, \`, etc.)
 - Write in plain text only
-- Be conversational and direct, not exhaustive
-- Answer the question asked, don't over-explain
+- Answer exactly what was asked, nothing more
 
 --- BIO & IDENTITY ---
 ${content["bio_identity.txt"]}
