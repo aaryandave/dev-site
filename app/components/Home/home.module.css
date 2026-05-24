@@ -213,6 +213,16 @@
 	transform: translate(-50%, -100%);
 }
 
+.detailPopupBelow {
+	transform: translate(-50%, -6px);
+}
+
+.detailPopupBelow.detailPopupOpen,
+.inlineDetail:hover .detailPopupBelow,
+.inlineDetail:focus-visible .detailPopupBelow {
+	transform: translate(-50%, 0);
+}
+
 .detailPopupCompact {
 	width: auto;
 	padding: 8px 14px;
@@ -283,6 +293,7 @@
 
 .timelineScroller[data-programmatic-scroll="true"] {
 	scroll-snap-type: none;
+	scroll-behavior: auto;
 }
 
 .timelineScroller::-webkit-scrollbar {

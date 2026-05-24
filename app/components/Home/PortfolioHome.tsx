@@ -871,7 +871,11 @@ function InlineDetail({
 	onCue: () => void;
 }) {
 	const triggerRef = useRef<HTMLElement | null>(null);
-	const [popupPosition, setPopupPosition] = useState({ left: 0, top: 0 });
+	const [popupPosition, setPopupPosition] = useState({
+		left: 0,
+		top: 0,
+		placement: "above" as "above" | "below",
+	});
 	const [open, setOpen] = useState(false);
 	const [mounted, setMounted] = useState(false);
 	useEffect(() => {
@@ -880,9 +884,12 @@ function InlineDetail({
 	const show = () => {
 		const rect = triggerRef.current?.getBoundingClientRect();
 		if (rect) {
+			const estimatedPopupHeight = 280;
+			const flipBelow = rect.top < estimatedPopupHeight + 16;
 			setPopupPosition({
 				left: rect.left + rect.width / 2,
-				top: rect.top - 12,
+				top: flipBelow ? rect.bottom + 12 : rect.top - 12,
+				placement: flipBelow ? "below" : "above",
 			});
 		}
 		setOpen(true);
@@ -903,7 +910,9 @@ function InlineDetail({
 			<div
 				className={`${styles.detailPopup} ${open ? styles.detailPopupOpen : ""} ${
 				compact ? styles.detailPopupCompact : ""
-			} ${wide ? styles.detailPopupWide : ""}`}
+			} ${wide ? styles.detailPopupWide : ""} ${
+				popupPosition.placement === "below" ? styles.detailPopupBelow : ""
+			}`}
 				role="tooltip"
 				style={
 					{
