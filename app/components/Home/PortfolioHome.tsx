@@ -9,10 +9,19 @@ import {
 	useState,
 } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ComponentType, MouseEvent as ReactMouseEvent } from "react";
 import type { MutableRefObject, RefObject } from "react";
 import styles from "./home.module.css";
+import type { VariantProps } from "../../popup-lab/types";
+import { unlockAudio } from "../../popup-lab/variants/shared";
+import { appleVariants } from "../../popup-lab/variants/apple";
+import { purdueVariants } from "../../popup-lab/variants/purdue";
+import { aplVariants } from "../../popup-lab/variants/apl";
+import { marriottVariants } from "../../popup-lab/variants/marriott";
+import { automationVariants } from "../../popup-lab/variants/automation";
+import { linkedinVariants } from "../../popup-lab/variants/linkedin";
+import { xVariants } from "../../popup-lab/variants/x";
+import { hereVariants } from "../../popup-lab/variants/here";
 
 type PaletteId =
 	| "notion"
@@ -569,8 +578,11 @@ const ThemeContext = createContext<{ vars: CSSProperties; mode: ThemeMode }>({
 	mode: "light",
 });
 
+const SoundContext = createContext<boolean>(false);
+
 export default function PortfolioPrototypes() {
 	const [mode, setMode] = useState<ThemeMode>("dark");
+	const [soundEnabled, setSoundEnabled] = useState(false);
 	const active =
 		palettes.find((palette) => palette.id === "linen") ?? palettes[0];
 	const tokens = active[mode];
@@ -600,11 +612,41 @@ export default function PortfolioPrototypes() {
 
 	return (
 		<ThemeContext.Provider value={themeValue}>
+		<SoundContext.Provider value={soundEnabled}>
 		<main
 			className={`${styles.shell} ${styles.magnetic} ${styles[mode]}`}
 			style={paletteVars}
 		>
 			<div className={styles.paletteTools}>
+				<button
+					type="button"
+					className={styles.soundToggle}
+					role="switch"
+					aria-checked={soundEnabled}
+					aria-label={soundEnabled ? "Mute popover sounds" : "Enable popover sounds"}
+					title={soundEnabled ? "Sound on" : "Sound off"}
+					onClick={() => {
+						setSoundEnabled((on) => {
+							if (!on) unlockAudio();
+							return !on;
+						});
+					}}
+				>
+					<span className={styles.soundIcon} aria-hidden>
+						{soundEnabled ? (
+							<svg viewBox="0 0 24 24">
+								<path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+								<path d="M15.5 9a4 4 0 0 1 0 6" />
+								<path d="M18 6.5a7.5 7.5 0 0 1 0 11" />
+							</svg>
+						) : (
+							<svg viewBox="0 0 24 24">
+								<path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+								<path d="M16 9.5l5 5M21 9.5l-5 5" />
+							</svg>
+						)}
+					</span>
+				</button>
 				<button
 					type="button"
 					className={styles.modeToggle}
@@ -634,6 +676,7 @@ export default function PortfolioPrototypes() {
 				<TimelinePrototype paletteName={active.label} />
 			</div>
 		</main>
+		</SoundContext.Provider>
 		</ThemeContext.Provider>
 	);
 }
@@ -704,7 +747,7 @@ function LivingCopy({ onCue }: { onCue: (index: number) => void }) {
 				I'm a software engineer @{" "}
 				<InlineDetail
 					label="Apple"
-					popup={<ApplePopover />}
+					Popup={appleVariants[0].Component}
 					wide
 					onCue={() => onCue(cueIndex.apple)}
 				/>{" "}
@@ -715,19 +758,19 @@ function LivingCopy({ onCue }: { onCue: (index: number) => void }) {
 				Earlier, I studied CS @{" "}
 				<InlineDetail
 					label="Purdue"
-					popup={<PurduePopover />}
+					Popup={purdueVariants[0].Component}
 					onCue={() => onCue(cueIndex.purdue)}
 				/>
 				. Before Apple, I worked on applied ML @{" "}
 				<InlineDetail
 					label="APL"
-					popup={<APLPopover />}
+					Popup={aplVariants[0].Component}
 					onCue={() => onCue(cueIndex.apl)}
 				/>{" "}
 				and agentic platform services @{" "}
 				<InlineDetail
 					label="Marriott"
-					popup={<MarriottPopover />}
+					Popup={marriottVariants[0].Component}
 					onCue={() => onCue(cueIndex.marriott)}
 				/>
 				.
@@ -736,7 +779,7 @@ function LivingCopy({ onCue }: { onCue: (index: number) => void }) {
 				What I really love is{" "}
 				<InlineDetail
 					label="automation"
-					popup={<AutomationPopover />}
+					Popup={automationVariants[0].Component}
 					onCue={() => onCue(cueIndex.notionCli)}
 				/>
 				: analyzing a system, empowering the user, and watching it just work.
@@ -747,7 +790,7 @@ function LivingCopy({ onCue }: { onCue: (index: number) => void }) {
 				Find me on{" "}
 				<InlineDetail
 					label="LinkedIn"
-					popup={<LinkedInPopover />}
+					Popup={linkedinVariants[0].Component}
 					asLink
 					href="https://www.linkedin.com/in/aaryandave/"
 					onCue={noop}
@@ -755,7 +798,7 @@ function LivingCopy({ onCue }: { onCue: (index: number) => void }) {
 				or{" "}
 				<InlineDetail
 					label="X"
-					popup={<XPopover />}
+					Popup={xVariants[0].Component}
 					asLink
 					href="https://x.com/aaryan_dv"
 					onCue={noop}
@@ -763,7 +806,7 @@ function LivingCopy({ onCue }: { onCue: (index: number) => void }) {
 				. Or press{" "}
 				<InlineDetail
 					label="here"
-					popup={<HerePopover />}
+					Popup={hereVariants[0].Component}
 					compact
 					onCue={noop}
 				/>{" "}
@@ -855,7 +898,7 @@ function CareerTimeline({
 
 function InlineDetail({
 	label,
-	popup,
+	Popup,
 	asLink = false,
 	href,
 	compact = false,
@@ -863,7 +906,7 @@ function InlineDetail({
 	onCue,
 }: {
 	label: string;
-	popup: ReactNode;
+	Popup: ComponentType<VariantProps>;
 	asLink?: boolean;
 	href?: string;
 	compact?: boolean;
@@ -871,17 +914,31 @@ function InlineDetail({
 	onCue: () => void;
 }) {
 	const triggerRef = useRef<HTMLElement | null>(null);
+	const popupRef = useRef<HTMLDivElement | null>(null);
+	const hideTimeoutRef = useRef<number | null>(null);
+	const tappedOnceRef = useRef(false);
 	const [popupPosition, setPopupPosition] = useState({
 		left: 0,
 		top: 0,
 		placement: "above" as "above" | "below",
 	});
 	const [open, setOpen] = useState(false);
+	const [playKey, setPlayKey] = useState(0);
 	const [mounted, setMounted] = useState(false);
+
 	useEffect(() => {
 		setMounted(true);
 	}, []);
+
+	const clearHide = () => {
+		if (hideTimeoutRef.current !== null) {
+			window.clearTimeout(hideTimeoutRef.current);
+			hideTimeoutRef.current = null;
+		}
+	};
+
 	const show = () => {
+		clearHide();
 		const rect = triggerRef.current?.getBoundingClientRect();
 		if (rect) {
 			const estimatedPopupHeight = 280;
@@ -892,28 +949,78 @@ function InlineDetail({
 				placement: flipBelow ? "below" : "above",
 			});
 		}
+		if (!open) {
+			setPlayKey((k) => k + 1);
+			onCue();
+		}
 		setOpen(true);
-		onCue();
 	};
-	const hide = () => setOpen(false);
-	const cueProps = {
-		onMouseEnter: show,
-		onMouseLeave: hide,
-		onFocus: show,
-		onBlur: hide,
+
+	const scheduleHide = () => {
+		clearHide();
+		hideTimeoutRef.current = window.setTimeout(() => {
+			hideTimeoutRef.current = null;
+			setOpen(false);
+			tappedOnceRef.current = false;
+		}, 140);
+	};
+
+	const closeNow = () => {
+		clearHide();
+		setOpen(false);
+		tappedOnceRef.current = false;
+	};
+
+	useEffect(() => {
+		if (!open) return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === "Escape") closeNow();
+		};
+		const onPointerDown = (e: PointerEvent) => {
+			const target = e.target as Node | null;
+			if (!target) return;
+			if (triggerRef.current?.contains(target)) return;
+			if (popupRef.current?.contains(target)) return;
+			closeNow();
+		};
+		window.addEventListener("keydown", onKey);
+		document.addEventListener("pointerdown", onPointerDown);
+		return () => {
+			window.removeEventListener("keydown", onKey);
+			document.removeEventListener("pointerdown", onPointerDown);
+		};
+	}, [open]);
+
+	useEffect(() => () => clearHide(), []);
+
+	const handleClick = (e: ReactMouseEvent) => {
+		// Touch-style tap-to-open: if popup isn't open, open and (for links)
+		// swallow the first tap so the user can read before navigating.
+		if (!open) {
+			if (asLink) {
+				e.preventDefault();
+				tappedOnceRef.current = true;
+			}
+			show();
+		}
+		// If open and link: let the navigation proceed (second tap).
 	};
 
 	const { vars: themeVars } = useContext(ThemeContext);
+	const soundEnabled = useContext(SoundContext);
 	const popupNode =
 		mounted &&
 		createPortal(
 			<div
+				ref={popupRef}
 				className={`${styles.detailPopup} ${open ? styles.detailPopupOpen : ""} ${
-				compact ? styles.detailPopupCompact : ""
-			} ${wide ? styles.detailPopupWide : ""} ${
-				popupPosition.placement === "below" ? styles.detailPopupBelow : ""
-			}`}
+					compact ? styles.detailPopupCompact : ""
+				} ${wide ? styles.detailPopupWide : ""} ${
+					popupPosition.placement === "below" ? styles.detailPopupBelow : ""
+				}`}
 				role="tooltip"
+				onMouseEnter={clearHide}
+				onMouseLeave={scheduleHide}
 				style={
 					{
 						...themeVars,
@@ -922,10 +1029,41 @@ function InlineDetail({
 					} as CSSProperties
 				}
 			>
-				{popup}
+				{asLink && href ? (
+					<a
+						className={styles.detailPopupLink}
+						href={href}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Popup
+							key={playKey}
+							playing={open}
+							playKey={playKey}
+							soundEnabled={soundEnabled}
+							motionEnabled={true}
+						/>
+					</a>
+				) : (
+					<Popup
+						key={playKey}
+						playing={open}
+						playKey={playKey}
+						soundEnabled={soundEnabled}
+						motionEnabled={true}
+					/>
+				)}
 			</div>,
 			document.body,
 		);
+
+	const cueProps = {
+		onMouseEnter: show,
+		onMouseLeave: scheduleHide,
+		onFocus: show,
+		onBlur: scheduleHide,
+		onClick: handleClick,
+	};
 
 	if (asLink) {
 		return (
@@ -964,730 +1102,3 @@ function InlineDetail({
 	);
 }
 
-// ───────── Popover components ─────────
-
-const mono: CSSProperties = {
-	fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-};
-
-function Redacted({ width = 80 }: { width?: number }) {
-	return (
-		<span
-			style={{
-				display: "inline-block",
-				width,
-				height: "0.9em",
-				background: "var(--fg)",
-				opacity: 0.85,
-				borderRadius: 2,
-				verticalAlign: "middle",
-				margin: "0 2px",
-			}}
-		/>
-	);
-}
-
-// Apple — Slack-styled internal channel
-function ApplePopover() {
-	const { mode } = useContext(ThemeContext);
-	const slackAubergine = "#3F0E40";
-	const slackPlum = "#350D36";
-	const isDark = mode === "dark";
-	const channelBg = isDark ? "#1a1d21" : "#ffffff";
-	const channelFg = isDark ? "#d1d2d3" : "#1d1c1d";
-	const channelHeaderFg = isDark ? "#ffffff" : "#1d1c1d";
-	const channelDivider = isDark ? "#35373a" : "#e8e6e6";
-	const channelMuted = isDark ? "#9a9b9d" : "#616061";
-	return (
-		<div>
-			{/* macOS-style app window */}
-			<div
-				style={{
-					border: `1px solid ${isDark ? "#2a2c2f" : "#d4d4d4"}`,
-					borderRadius: 8,
-					overflow: "hidden",
-					boxShadow: "0 6px 18px -10px rgba(0,0,0,0.45)",
-				}}
-			>
-				{/* Title bar with traffic lights */}
-				<div
-					style={{
-						height: 22,
-						background: isDark ? "#2c2e31" : "#e4e4e4",
-						display: "flex",
-						alignItems: "center",
-						gap: 6,
-						padding: "0 10px",
-						borderBottom: `1px solid ${isDark ? "#1f2123" : "#cfcfcf"}`,
-					}}
-				>
-					<span style={dot("#ff5f57")} />
-					<span style={dot("#febc2e")} />
-					<span style={dot("#28c840")} />
-					<span
-						style={{
-							marginLeft: "auto",
-							marginRight: "auto",
-							paddingLeft: 24,
-							...mono,
-							fontSize: 10,
-							color: isDark ? "#9a9b9d" : "#7a7a7a",
-							letterSpacing: "0.04em",
-						}}
-					>
-						Slack — agent-platform
-					</span>
-				</div>
-				{/* Body: sidebar + channel */}
-				<div
-					style={{
-						display: "grid",
-						gridTemplateColumns: "44px 1fr",
-						minHeight: 130,
-					}}
-				>
-					<div
-						style={{
-							background: `linear-gradient(180deg, ${slackAubergine}, ${slackPlum})`,
-							padding: "10px 6px",
-							display: "flex",
-							flexDirection: "column",
-							alignItems: "center",
-							gap: 6,
-						}}
-					>
-						<div
-							style={{
-								width: 26,
-								height: 26,
-								borderRadius: 6,
-								background: "#ECB22E",
-								color: slackPlum,
-								display: "grid",
-								placeItems: "center",
-								fontWeight: 700,
-								fontSize: 13,
-								...mono,
-							}}
-						>
-							A
-						</div>
-						<div
-							style={{
-								width: 22,
-								height: 22,
-								borderRadius: 4,
-								background: "rgba(255,255,255,0.16)",
-								color: "#fff",
-								display: "grid",
-								placeItems: "center",
-								fontSize: 11,
-							}}
-						>
-							#
-						</div>
-						<div
-							style={{
-								width: 22,
-								height: 22,
-								borderRadius: 4,
-								background: "rgba(255,255,255,0.06)",
-								color: "rgba(255,255,255,0.55)",
-								display: "grid",
-								placeItems: "center",
-								fontSize: 11,
-							}}
-						>
-							#
-						</div>
-					</div>
-					<div
-						style={{
-							background: channelBg,
-							color: channelFg,
-							padding: "10px 12px",
-						}}
-					>
-						<div
-							style={{
-								display: "flex",
-								alignItems: "center",
-								gap: 6,
-								borderBottom: `1px solid ${channelDivider}`,
-								paddingBottom: 6,
-								marginBottom: 8,
-							}}
-						>
-							<span style={{ color: channelMuted, fontSize: 13 }}>#</span>
-							<span
-								style={{
-									fontSize: 13,
-									fontWeight: 700,
-									color: channelHeaderFg,
-								}}
-							>
-								agent-platform
-							</span>
-						</div>
-						<SlackLine
-							initial="A"
-							color="#1264A3"
-							name="aaryan"
-							time="2:14 PM"
-							fg={channelFg}
-							muted={channelMuted}
-						>
-							wired up <Redacted width={70} /> — should unblock{" "}
-							<Redacted width={50} />. fully automated
-						</SlackLine>
-						<SlackLine
-							initial="?"
-							color="#7C3085"
-							name={<Redacted width={60} />}
-							time="2:16 PM"
-							fg={channelFg}
-							muted={channelMuted}
-						>
-							<Redacted width={140} />
-						</SlackLine>
-					</div>
-				</div>
-			</div>
-			<p
-				style={{
-					margin: "10px 0 0",
-					fontSize: 12,
-					color: "var(--muted)",
-				}}
-			>
-				Most days look like this. Apple's secrets stay secret 🤫
-			</p>
-		</div>
-	);
-}
-
-function dot(color: string): CSSProperties {
-	return {
-		width: 9,
-		height: 9,
-		borderRadius: "50%",
-		background: color,
-		display: "inline-block",
-	};
-}
-
-function SlackLine({
-	initial,
-	color,
-	name,
-	time,
-	fg,
-	muted,
-	children,
-}: {
-	initial: string;
-	color: string;
-	name: ReactNode;
-	time: string;
-	fg: string;
-	muted: string;
-	children: ReactNode;
-}) {
-	return (
-		<div style={{ display: "flex", gap: 8, marginBottom: 6 }}>
-			<div
-				style={{
-					width: 22,
-					height: 22,
-					borderRadius: 4,
-					background: color,
-					color: "#fff",
-					display: "grid",
-					placeItems: "center",
-					fontSize: 11,
-					fontWeight: 700,
-					flexShrink: 0,
-				}}
-			>
-				{initial}
-			</div>
-			<div style={{ minWidth: 0, fontSize: 12, lineHeight: 1.45 }}>
-				<div>
-					<strong style={{ color: fg }}>{name}</strong>{" "}
-					<span style={{ color: muted, fontSize: 10 }}>{time}</span>
-				</div>
-				<div style={{ color: fg }}>{children}</div>
-			</div>
-		</div>
-	);
-}
-
-// Purdue — diploma (logo placeholder until real Purdue logo provided)
-function PurduePopover() {
-	return (
-		<div
-			style={{
-				padding: 14,
-				border: "1px solid var(--line-soft)",
-				borderRadius: 6,
-				background: "var(--surface)",
-				textAlign: "center",
-			}}
-		>
-			<div
-				style={{
-					fontFamily: "Georgia, serif",
-					fontSize: 11,
-					color: "var(--muted)",
-					letterSpacing: "0.15em",
-					textTransform: "uppercase",
-				}}
-			>
-				Purdue University
-			</div>
-			<Image
-				src="/purdue-seal.jpg"
-				alt="Purdue University seal"
-				width={44}
-				height={44}
-				quality={95}
-				style={{
-					borderRadius: "50%",
-					objectFit: "cover",
-					margin: "8px auto",
-					display: "block",
-				}}
-			/>
-			<div
-				style={{
-					fontFamily: "Georgia, serif",
-					fontSize: 16,
-					fontStyle: "italic",
-					color: "var(--fg)",
-				}}
-			>
-				Bachelor of Science
-			</div>
-			<div
-				style={{
-					fontSize: 11.5,
-					color: "var(--muted)",
-					marginTop: 4,
-				}}
-			>
-				Computer Science · Machine Intelligence
-			</div>
-			<div
-				style={{
-					fontSize: 10,
-					color: "var(--soft)",
-					...mono,
-					marginTop: 8,
-					letterSpacing: "0.04em",
-				}}
-			>
-				CONFERRED · MAY 2025
-			</div>
-		</div>
-	);
-}
-
-// APL — project access (NDA labels)
-function APLPopover() {
-	const rows: Array<[string, "open" | "nda", string]> = [
-		["P-001 · web scraping pipeline", "open", "PUBLIC"],
-		["P-002 · supply chain analytics", "open", "PUBLIC"],
-		["P-014 · semantic segmentation", "nda", "NDA"],
-		["P-019 · ████████████", "nda", "NDA"],
-	];
-	return (
-		<div style={{ display: "grid", gap: 6 }}>
-			{rows.map(([name, status, level]) => (
-				<div
-					key={name}
-					style={{
-						display: "flex",
-						justifyContent: "space-between",
-						alignItems: "center",
-						gap: 8,
-						padding: "8px 10px",
-						border: `1px solid ${
-							status === "open" ? "var(--line)" : "var(--line-soft)"
-						}`,
-						borderRadius: 4,
-						...mono,
-						fontSize: 11,
-						color: status === "open" ? "var(--fg)" : "var(--muted)",
-					}}
-				>
-					<span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
-						{name}
-					</span>
-					<span
-						style={{
-							fontSize: 9,
-							padding: "2px 6px",
-							borderRadius: 2,
-							background:
-								status === "open"
-									? "rgba(95, 165, 90, 0.15)"
-									: "rgba(169, 135, 84, 0.18)",
-							color: status === "open" ? "#5fa55a" : "var(--accent)",
-							letterSpacing: "0.05em",
-							flexShrink: 0,
-						}}
-					>
-						{level}
-					</span>
-				</div>
-			))}
-		</div>
-	);
-}
-
-// Marriott — vertical photo with CEO
-function MarriottPopover() {
-	return (
-		<div>
-			<div
-				style={{
-					position: "relative",
-					width: "100%",
-					aspectRatio: "16 / 10",
-					borderRadius: 6,
-					overflow: "hidden",
-				}}
-			>
-				<Image
-					src="/marriott-ceo.jpg"
-					alt="Aaryan with Marriott CEO"
-					fill
-					sizes="320px"
-					quality={90}
-					style={{ objectFit: "cover" }}
-				/>
-			</div>
-			<p style={{ margin: "10px 0 0", fontSize: 12.5, color: "var(--fg)" }}>
-				Discussed AI 1-on-1 with the CEO.
-			</p>
-			<p style={{ margin: "4px 0 0", fontSize: 11, color: "var(--muted)" }}>
-				Intern → part-time · Platform Engineering
-			</p>
-		</div>
-	);
-}
-
-// automation — terminal
-function AutomationPopover() {
-	const term = {
-		bg: "#0e0c10",
-		chrome: "#1a1620",
-		border: "#26222c",
-		text: "#dcd6cc",
-		dim: "#6b6571",
-		green: "#8fd47a",
-	};
-	return (
-		<div>
-			<div
-				style={{
-					background: term.bg,
-					border: `1px solid ${term.border}`,
-					borderRadius: 6,
-					overflow: "hidden",
-					boxShadow: "0 6px 18px -10px rgba(0,0,0,0.45)",
-				}}
-			>
-				<div
-					style={{
-						height: 22,
-						background: term.chrome,
-						display: "flex",
-						alignItems: "center",
-						gap: 6,
-						padding: "0 10px",
-						borderBottom: `1px solid ${term.border}`,
-					}}
-				>
-					<span
-						style={{
-							width: 9,
-							height: 9,
-							borderRadius: "50%",
-							background: "#ff5f57",
-						}}
-					/>
-					<span
-						style={{
-							width: 9,
-							height: 9,
-							borderRadius: "50%",
-							background: "#febc2e",
-						}}
-					/>
-					<span
-						style={{
-							width: 9,
-							height: 9,
-							borderRadius: "50%",
-							background: "#28c840",
-						}}
-					/>
-					<span
-						style={{
-							marginLeft: "auto",
-							marginRight: "auto",
-							paddingLeft: 24,
-							...mono,
-							fontSize: 10,
-							color: term.dim,
-							letterSpacing: "0.04em",
-						}}
-					>
-						~/aaryan
-					</span>
-				</div>
-				<pre
-					style={{
-						margin: 0,
-						padding: "10px 12px",
-						...mono,
-						fontSize: 11.5,
-						lineHeight: 1.65,
-						color: term.text,
-						whiteSpace: "pre-wrap",
-					}}
-				>
-					<span style={{ color: term.green }}>$</span> summarize my day{"\n"}
-					<span style={{ color: term.dim }}>
-						→ scanning notion · inbox · slack…
-					</span>
-					{"\n"}
-					<span style={{ color: term.dim }}>→ drafting…</span>
-					{"\n"}
-					<span style={{ color: term.green }}>✓</span> saved to inbox{"\n"}
-					<span style={{ color: term.dim }}>    /Inbox/2025-09-23.md</span>
-					{"\n\n"}
-					<span style={{ color: term.green }}>$</span> _
-				</pre>
-			</div>
-			<p
-				style={{ margin: "6px 0 0", fontSize: 11.5, color: "var(--muted)" }}
-			>
-				Same five clicks, one sentence.
-			</p>
-		</div>
-	);
-}
-
-// LinkedIn — compact chip with LinkedIn brand color
-function LinkedInPopover() {
-	const linkedinBlue = "#0a66c2";
-	return (
-		<div
-			style={{
-				margin: "-14px -16px",
-				borderRadius: 12,
-				overflow: "hidden",
-			}}
-		>
-			{/* Brand strip */}
-			<div
-				style={{
-					background: linkedinBlue,
-					padding: "6px 12px",
-					display: "flex",
-					alignItems: "center",
-					gap: 6,
-				}}
-			>
-				<span
-					style={{
-						display: "inline-grid",
-						placeItems: "center",
-						width: 18,
-						height: 18,
-						borderRadius: 3,
-						background: "#ffffff",
-						color: linkedinBlue,
-						fontFamily: '"Helvetica Neue", Arial, sans-serif',
-						fontWeight: 800,
-						fontSize: 11,
-						letterSpacing: "-0.04em",
-					}}
-				>
-					in
-				</span>
-				<span
-					style={{
-						color: "#ffffff",
-						fontSize: 11,
-						fontWeight: 600,
-						letterSpacing: "0.01em",
-					}}
-				>
-					LinkedIn
-				</span>
-			</div>
-			<div
-				style={{
-					display: "flex",
-					gap: 12,
-					alignItems: "center",
-					padding: "12px 14px",
-					background: "var(--popover)",
-				}}
-			>
-				<Image
-					src="/linkedin-avatar.jpeg"
-					alt="Aaryan Dave"
-					width={44}
-					height={44}
-					quality={95}
-					style={{
-						borderRadius: "50%",
-						objectFit: "cover",
-						flexShrink: 0,
-						display: "block",
-					}}
-				/>
-				<div style={{ minWidth: 0 }}>
-					<div style={{ fontSize: 13, fontWeight: 600, color: "var(--fg)" }}>
-						Aaryan Dave
-					</div>
-					<div
-						style={{
-							fontSize: 11,
-							color: "var(--muted)",
-							whiteSpace: "nowrap",
-							overflow: "hidden",
-							textOverflow: "ellipsis",
-						}}
-					>
-						Software @ Apple
-					</div>
-					<div
-						style={{
-							fontSize: 10.5,
-							color: linkedinBlue,
-							fontWeight: 600,
-							marginTop: 4,
-						}}
-					>
-						view on LinkedIn →
-					</div>
-				</div>
-			</div>
-		</div>
-	);
-}
-
-// X — follow card with X brand black
-function XPopover() {
-	return (
-		<div
-			style={{
-				margin: "-14px -16px",
-				borderRadius: 12,
-				overflow: "hidden",
-				background: "#000000",
-				color: "#e7e9ea",
-				padding: "14px 16px",
-			}}
-		>
-			<div
-				style={{
-					display: "flex",
-					alignItems: "center",
-					justifyContent: "space-between",
-					gap: 12,
-				}}
-			>
-				<div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-					<Image
-						src="/x-avatar.jpeg"
-						alt="Aaryan"
-						width={38}
-						height={38}
-						quality={95}
-						style={{
-							borderRadius: "50%",
-							objectFit: "cover",
-							flexShrink: 0,
-							display: "block",
-						}}
-					/>
-					<div>
-						<div
-							style={{
-								fontSize: 14,
-								fontWeight: 700,
-								color: "#e7e9ea",
-								display: "flex",
-								alignItems: "center",
-								gap: 4,
-								lineHeight: 1.1,
-							}}
-						>
-							Aaryan
-							<span
-								style={{
-									display: "inline-grid",
-									placeItems: "center",
-									width: 14,
-									height: 14,
-									fontSize: 11,
-									fontWeight: 900,
-									color: "#e7e9ea",
-									lineHeight: 1,
-								}}
-							>
-								𝕏
-							</span>
-						</div>
-						<div
-							style={{ fontSize: 11, color: "#71767b", marginTop: 2 }}
-						>
-							@aaryan_dv
-						</div>
-					</div>
-				</div>
-				<button
-					type="button"
-					style={{
-						padding: "6px 14px",
-						background: "#ffffff",
-						color: "#000000",
-						border: "none",
-						borderRadius: 999,
-						fontSize: 12,
-						fontWeight: 700,
-						cursor: "pointer",
-					}}
-				>
-					Follow
-				</button>
-			</div>
-			<p style={{ margin: "10px 0 0", fontSize: 12, color: "#71767b" }}>
-				I mostly lurk. Software design, dev tools, and agents.
-			</p>
-		</div>
-	);
-}
-
-// here — compact centered "Coming soon"
-function HerePopover() {
-	return (
-		<p
-			style={{
-				margin: 0,
-				fontSize: 13,
-				color: "var(--fg)",
-				textAlign: "center",
-				whiteSpace: "nowrap",
-			}}
-		>
-			🔒 Coming soon.
-		</p>
-	);
-}
