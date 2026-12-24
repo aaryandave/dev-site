@@ -1,0 +1,316 @@
+.links {
+	--tile: 64px;
+	--gap: 14px;
+	--left: 164px;
+	--width: 300px;
+	--small: 0.21333;
+	--grown: 0.78;
+	--grow: 0.42s cubic-bezier(0.25, 1.15, 0.4, 1);
+	position: relative;
+	z-index: 3;
+	height: 40px;
+	margin-bottom: 72px;
+}
+
+.tile {
+	font-size: 0;
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	width: var(--tile);
+	height: 40px;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.second {
+	left: calc(var(--tile) + var(--gap));
+}
+
+.card {
+	--rx: 0deg;
+	--ry: 0deg;
+	--gx: 50%;
+	--gy: 10%;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: var(--width);
+	aspect-ratio: 1.586;
+	perspective: 900px;
+	pointer-events: none;
+	transform-origin: 0 0;
+	translate: 0 0;
+	scale: var(--small);
+	transition:
+		translate var(--grow),
+		scale var(--grow);
+	border-radius: 14px;
+	color: inherit;
+	text-decoration: none;
+	touch-action: pan-y;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.card.x {
+	translate: calc(var(--tile) + var(--gap)) 0;
+}
+
+.card[data-on] {
+	z-index: 2;
+	pointer-events: auto;
+	translate: var(--left) 0;
+	scale: var(--grown);
+}
+
+.slab {
+	position: absolute;
+	inset: 0;
+	transform-style: preserve-3d;
+	transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+
+.slab i,
+.face {
+	position: absolute;
+	inset: 0;
+	border-radius: 14px;
+}
+
+.slab i {
+	background: var(--edge);
+}
+
+.slab i:first-child {
+	box-shadow:
+		0 26px 40px -14px rgb(var(--shadow) / 0.45),
+		0 8px 14px -6px rgb(var(--shadow) / 0.3);
+}
+
+.face {
+	overflow: hidden;
+	transform: translateZ(4px);
+	background: var(--metal);
+	box-shadow:
+		inset 0 1px 0 var(--hi),
+		inset 1px 0 0 var(--hi),
+		inset 0 -1px 0 var(--lo),
+		inset -1px 0 0 var(--lo);
+}
+
+.face::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(
+		90deg,
+		transparent 0 1px,
+		var(--grain) 1px 2px,
+		transparent 2px 5px,
+		var(--grain) 5px 6px
+	);
+	opacity: 0.5;
+}
+
+.face::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at var(--gx) var(--gy), var(--spec), transparent 78%),
+		linear-gradient(
+			calc(105deg + var(--ry) * 2),
+			transparent calc(var(--gx) - 26%),
+			var(--spec2) var(--gx),
+			transparent calc(var(--gx) + 18%)
+		);
+	mix-blend-mode: screen;
+}
+
+.linkedin {
+	--metal: linear-gradient(135deg, #1b7fdc, #0a66c2 40%, #1273d1 64%, #08509b);
+	--edge: linear-gradient(90deg, #063b73, #5aa9ec 30%, #074684 60%, #2f86d2);
+	--hi: #7fc0f7;
+	--lo: #053668;
+	--grain: rgb(255 255 255 / 0.05);
+	--spec: rgb(255 255 255 / 0.24);
+	--spec2: rgb(255 255 255 / 0.2);
+	--ink: #fff;
+	--etch: 0 -1px 0 rgb(0 30 70 / 0.55);
+}
+
+.x {
+	--metal: linear-gradient(135deg, #0b0b0b, #000 45%, #070707 70%, #000);
+	--edge: linear-gradient(90deg, #000, #5c5e62 30%, #0a0a0a 62%, #3c3e41);
+	--hi: #3d3f43;
+	--lo: #000;
+	--grain: rgb(255 255 255 / 0.018);
+	--spec: rgb(255 255 255 / 0.15);
+	--spec2: rgb(255 255 255 / 0.11);
+	--ink: #e7e9ea;
+	--etch: 0 -1px 0 #000;
+}
+
+.content {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-rows: 1fr auto;
+	padding: 20px 22px;
+	color: var(--ink);
+	text-shadow: var(--etch);
+	font-size: 15px;
+	line-height: 1.35;
+	letter-spacing: 0;
+}
+
+.content > * {
+	transition: opacity 0.2s;
+}
+
+.card:not([data-on]) .content > :not(:first-child) {
+	opacity: 0;
+}
+
+.content svg {
+	display: block;
+	width: 28px;
+	height: 28px;
+	fill: currentColor;
+	filter: drop-shadow(var(--etch));
+	transition: transform var(--grow);
+}
+
+/* On a tile the logo fills the metal */
+.card:not([data-on]) .content svg {
+	transform: translate(
+			calc(var(--width) / 2 - 36px),
+			calc(var(--width) * 0.315 - 34px)
+		)
+		scale(3.8);
+}
+
+.content img {
+	width: 68px;
+	height: 68px;
+	object-fit: cover;
+	border-radius: 50%;
+	box-shadow:
+		0 0 0 1px var(--lo),
+		0 0 0 3px var(--hi);
+}
+
+.content b {
+	display: block;
+	font-weight: 600;
+}
+
+.content small {
+	font-size: 13px;
+}
+
+.wide {
+	grid-column: 1 / 3;
+	align-self: end;
+}
+
+.low {
+	align-self: end;
+}
+
+.since {
+	align-self: end;
+	text-align: right;
+	font-size: 12px;
+	line-height: 1.25;
+}
+
+.live {
+	position: relative;
+	width: 190px;
+	height: 36px;
+}
+
+.live > div {
+	position: absolute;
+	inset: 0;
+	white-space: nowrap;
+}
+
+.live small {
+	display: block;
+	line-height: 18px;
+}
+
+.content .sheen {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	opacity: 0;
+	transition: none;
+	background: linear-gradient(
+		105deg,
+		transparent calc(var(--p) * 1% - 16%),
+		rgb(255 255 255 / 0.6) calc(var(--p) * 1%),
+		transparent calc(var(--p) * 1% + 16%)
+	);
+}
+
+/* On a phone the card stays the same size, with larger type and a smaller photo */
+@media (max-width: 760px) {
+	.links {
+		--tile: 48px;
+		--left: 122px;
+		--width: 286px;
+		--small: 0.16783;
+		--grown: 0.6;
+		margin-bottom: 88px;
+	}
+
+	.content {
+		padding: 17px 20px;
+	}
+
+	.content b {
+		font-size: 22px;
+		line-height: 1.25;
+	}
+
+	.content small {
+		font-size: 19px;
+	}
+
+	.content img {
+		width: 60px;
+		height: 60px;
+	}
+
+	.content svg {
+		width: 32px;
+		height: 32px;
+	}
+
+	.live {
+		width: 246px;
+		height: 50px;
+	}
+
+	.live small {
+		line-height: 25px;
+	}
+
+	.since {
+		font-size: 17px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.card,
+	.content > *,
+	.content svg {
+		transition: none;
+	}
+}
