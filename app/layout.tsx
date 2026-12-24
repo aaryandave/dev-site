@@ -1,44 +1,41 @@
 import "../global.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { LEAD } from "./content.ts";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://aaryandave.dev"),
-	title: {
-		default: "Aaryan Dave",
-		template: "%s | Aaryan Dave",
-	},
-	description: "Software Engineer at Apple · Agentic SDLC, Platform Eng",
+	title: "Aaryan Dave",
+	description: LEAD,
 	openGraph: {
 		title: "Aaryan Dave",
-		description: "Software Engineer at Apple · Agentic SDLC, Platform Eng",
-		url: "https://aaryandave.dev",
+		description: LEAD,
+		url: "/",
 		siteName: "Aaryan Dave",
 		images: [
 			{
-				url: "https://aaryandave.dev/og.png",
-				width: 1920,
-				height: 1080,
+				url: "/og.png",
+				width: 1200,
+				height: 630,
+				alt: "aaryan dave, handwritten in one line of six colors. Software Engineer @ Apple",
 			},
 		],
-		locale: "en-US",
+		locale: "en_US",
 		type: "website",
 	},
-	robots: {
-		index: true,
-		follow: true,
-		googleBot: {
-			index: true,
-			follow: true,
-			"max-video-preview": -1,
-			"max-image-preview": "large",
-			"max-snippet": -1,
-		},
-	},
-	viewport: {
-		width: "device-width",
-		initialScale: 1,
-	},
+	twitter: { card: "summary_large_image", creator: "@aaryan_dv" },
+	alternates: { canonical: "/" },
 };
+
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#e9e8e5" },
+		{ media: "(prefers-color-scheme: dark)", color: "#161617" },
+	],
+};
+
+// Runs before the first paint, so the list never flashes open. Without JavaScript every story stays open,
+// and if the rest of the code has not arrived after a few seconds, they open again.
+const MODE = `document.documentElement.dataset.mode=matchMedia("(prefers-reduced-motion:reduce)").matches?"all":"one";setTimeout(function(){var d=document.documentElement.dataset;if(!("ready" in d))d.mode="all"},4000)`;
 
 export default function RootLayout({
 	children,
@@ -46,13 +43,12 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" className="antialiased dark" style={{ colorScheme: "dark" }}>
+		<html lang="en" suppressHydrationWarning>
 			<head>
-				<meta name="theme-color" content="#000000" />
+				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string */}
+				<script dangerouslySetInnerHTML={{ __html: MODE }} />
 			</head>
-			<body className="bg-background min-h-screen font-sans text-text-primary overflow-x-hidden">
-				{children}
-			</body>
+			<body>{children}</body>
 		</html>
 	);
 }

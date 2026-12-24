@@ -1,0 +1,32 @@
+{
+	"files": {
+		"includes": [
+			"app/**/*.ts",
+			"app/**/*.tsx",
+			"app/**/*.css",
+			"*.json",
+			"*.mjs",
+			"global.css"
+		]
+	},
+	"formatter": {
+		"indentStyle": "tab"
+	},
+	"linter": {
+		"rules": {
+			"preset": "recommended"
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["app/cards/Cards.tsx"],
+			"linter": {
+				"rules": {
+					"a11y": {
+						"useAnchorContent": "off"
+					}
+				}
+			}
+		}
+	]
+}

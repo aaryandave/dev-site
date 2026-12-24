@@ -43,3 +43,11 @@ next-env.d.ts
 .codex/
 
 .env*
+
+# private resume drafts and notes (this repo is public)
+/resume*.tex
+/resume-defense-notes.md
+
+# local notes
+/docs/revamp/
+CLAUDE.local.md

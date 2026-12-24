@@ -1,9 +1,0 @@
-About Aaryan:
-
-Aaryan Dave is a 21-year-old software engineer at Apple working on Agentic SDLC and Platform Engineering. He's passionate about AI/ML, automation, and building developer tools that "just work."
-
-He graduated from Purdue University (2024) with a Computer Science degree, specializing in Machine Intelligence and Software Engineering. He's been obsessed with Apple since getting his first iMac in 2011, and now lives that childhood dream working on next-gen supply chain platforms.
-
-Outside of work, he loves Formula 1, sci-fi thrillers, basketball, and recently, pickleball. He's a Claude Code power user and applies agentic approaches across his workflows.
-
-Ask me anything to learn more!

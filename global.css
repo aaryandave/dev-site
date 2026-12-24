@@ -1,188 +1,75 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  .text-edge-outline {
-    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
-  }
-
-  /* iOS safe area support */
-  .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-
-  /* Mobile optimizations */
-  @media (max-width: 768px) {
-    html {
-      -webkit-tap-highlight-color: rgba(139, 125, 107, 0.1);
-    }
-
-    /* Touch manipulation for better mobile performance */
-    .touch-manipulation {
-      touch-action: manipulation;
-    }
-  }
-
-  /* Paper-like texture overlay - organic grain */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      radial-gradient(circle at 20% 50%, rgba(212, 207, 199, 0.02) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(212, 207, 199, 0.02) 0%, transparent 50%),
-      repeating-linear-gradient(
-        45deg,
-        transparent 0px,
-        rgba(255, 255, 255, 0.003) 1px,
-        transparent 2px,
-        transparent 4px
-      );
-    opacity: 1;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  /* Ensure content appears above grain */
-  body > * {
-    position: relative;
-    z-index: 2;
-  }
+:root {
+	--bg: #e9e8e5;
+	--fg: #1c1c1d;
+	--mut: #5b5b5e;
+	--line: #cbcac6;
+	--shadow: 40 40 45;
+	--lift: 0%;
+	color-scheme: light dark;
 }
 
-@layer components {
-  /* Placeholder pulse animation */
-  @keyframes placeholder-pulse {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 0.8; }
-  }
-
-  .collapsed-placeholder::placeholder {
-    animation: placeholder-pulse 2s ease-in-out infinite;
-  }
-
-  /* Progressive blur overlays for legibility focus */
-  .blur-overlay-top {
-    background: linear-gradient(to bottom,
-      rgba(26, 24, 22, 1) 0%,
-      rgba(26, 24, 22, 0.95) 20%,
-      rgba(26, 24, 22, 0.8) 50%,
-      rgba(26, 24, 22, 0.4) 80%,
-      transparent 100%
-    );
-  }
-
-  .blur-overlay-bottom {
-    background: linear-gradient(to top,
-      rgba(26, 24, 22, 1) 0%,
-      rgba(26, 24, 22, 0.98) 15%,
-      rgba(26, 24, 22, 0.9) 40%,
-      rgba(26, 24, 22, 0.6) 70%,
-      transparent 100%
-    );
-  }
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #161617;
+		--fg: #ececed;
+		--mut: #9b9b9f;
+		--line: #333336;
+		--shadow: 0 0 0;
+		--lift: 20%;
+	}
 }
 
-/* Easter Egg Animations - OUTSIDE @layer for higher specificity */
-span.easter-egg-rainbow-sweep {
-  display: inline-block;
-  background: linear-gradient(
-    90deg,
-    #ff6b6b 0%,
-    #feca57 16.67%,
-    #48dbfb 33.33%,
-    #1dd1a1 50%,
-    #5f27cd 66.67%,
-    #ff9ff3 83.33%,
-    #ff6b6b 100%
-  ) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-  background-size: 200% 100%;
-  animation: rainbow-sweep-continuous 3s linear infinite !important;
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 
-@keyframes rainbow-sweep-continuous {
-  0% { background-position: 0% 0; }
-  100% { background-position: 200% 0; }
+html {
+	background: var(--bg);
+	overflow-anchor: none;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
 }
 
-span.easter-egg-rainbow-stripes {
-  display: inline-block;
-  background: linear-gradient(
-    90deg,
-    #61bb46 0%,
-    #fdb827 16.67%,
-    #f5821f 33.33%,
-    #e03a3e 50%,
-    #963d97 66.67%,
-    #009ddc 83.33%,
-    #61bb46 100%
-  ) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-  background-size: 200% 100%;
-  animation: rainbow-shimmer-continuous 3s linear infinite !important;
+body {
+	/* The six colors of the line, a little lighter in the dark */
+	--c1: color-mix(in oklab, #5aa845, #fff var(--lift));
+	--c2: color-mix(in oklab, #e2a81c, #fff var(--lift));
+	--c3: color-mix(in oklab, #ea7a24, #fff var(--lift));
+	--c4: color-mix(in oklab, #d6404a, #fff var(--lift));
+	--c5: color-mix(in oklab, #8f4a97, #fff var(--lift));
+	--c6: color-mix(in oklab, #2791cf, #fff var(--lift));
+	margin: 0;
+	color: var(--fg);
+	font:
+		1.0625rem / 1.6 -apple-system,
+		system-ui,
+		"Segoe UI",
+		sans-serif;
+	letter-spacing: -0.011em;
+	-webkit-font-smoothing: antialiased;
 }
 
-@keyframes rainbow-shimmer-continuous {
-  0% { background-position: 0% 0; }
-  100% { background-position: 200% 0; }
+h1,
+h2,
+h3 {
+	font: inherit;
+	margin: 0;
 }
 
-span.easter-egg-cursor-carets {
-  display: inline-block;
-  color: #007AFF !important;
-  -webkit-text-fill-color: #007AFF !important;
-  animation: cursor-pulse-continuous 1.5s ease-in-out infinite !important;
+button {
+	font: inherit;
+	letter-spacing: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
 }
 
-@keyframes cursor-pulse-continuous {
-  0%, 100% { color: #007AFF; -webkit-text-fill-color: #007AFF; }
-  50% { color: #40a9ff; -webkit-text-fill-color: #40a9ff; }
-}
-
-span.easter-egg-purdue-colors {
-  display: inline-block;
-  background: linear-gradient(90deg, #CEB888 0%, #000000 50%, #CEB888 100%) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-  background-size: 200% 100%;
-  animation: purdue-colors-continuous 3s ease-in-out infinite !important;
-}
-
-@keyframes purdue-colors-continuous {
-  0% { background-position: 0% 0; }
-  50% { background-position: 100% 0; }
-  100% { background-position: 0% 0; }
-}
-
-span.easter-egg-sage-highlight {
-  display: inline-block;
-  color: #98C379 !important;
-  -webkit-text-fill-color: #98C379 !important;
-  animation: sage-glow-continuous 2s ease-in-out infinite !important;
-}
-
-@keyframes sage-glow-continuous {
-  0%, 100% { color: #98C379; -webkit-text-fill-color: #98C379; text-shadow: none; }
-  50% { color: #B4D99C; -webkit-text-fill-color: #B4D99C; text-shadow: 0 0 8px rgba(152, 195, 121, 0.5); }
-}
-
-/* Reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-  span.easter-egg-rainbow-sweep,
-  span.easter-egg-rainbow-stripes,
-  span.easter-egg-cursor-carets,
-  span.easter-egg-purdue-colors,
-  span.easter-egg-sage-highlight {
-    animation: none !important;
-  }
+:focus-visible {
+	outline: 2px solid var(--c6);
+	outline-offset: 3px;
+	border-radius: 4px;
 }
