@@ -95,6 +95,7 @@ export function createLine(
 	let start: Point = [0, 0];
 	let x = 0;
 	let compact = false;
+	let built = "";
 	let thin = 2;
 	let stops: Stop[] = [];
 	let scene: Scene | null = null;
@@ -103,6 +104,10 @@ export function createLine(
 	let frame = 0;
 
 	function layout(small: boolean) {
+		// Drawing it again takes about 200 ms, which freezes anything moving, so only when it has changed place or size
+		const key = [small, hello.offsetLeft, hello.offsetTop].join();
+		if (key === built) return;
+		built = key;
 		compact = small;
 		thin = small ? 2 : 2.6;
 		x = small ? 28 : 86;
