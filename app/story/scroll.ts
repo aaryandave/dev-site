@@ -369,7 +369,11 @@ export function roll(onMode: (mode: Mode, canSwitch: boolean) => void) {
 			const i = Math.max(0, at);
 			m = still(at, storyAt(place), scrollNow());
 			paint();
-			objects = drawnAt(g, Math.max(0, naturalTops(g)[i] - titleTop(i)));
+			// Titles sit on fractions of a pixel and their measured places do not. Taking that for scrolling would draw the
+			// line a little too far, and landing would take it back.
+			const to = Math.max(0, naturalTops(g)[i] - titleTop(i));
+			const now = scrollNow();
+			objects = drawnAt(g, Math.abs(to - now) > 1 ? to : now);
 			fold = { un: 0, still: i, gap: 0, to: 1 };
 			onMode("all", true);
 			turn(1);
